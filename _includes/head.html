@@ -1,0 +1,27 @@
+{%- assign page_description = page.summary | default: site.description -%}
+{%- if page.title and page.layout == "note" -%}
+  {%- capture page_title %}{{ page.title | escape }} | Notes | Michael Ostner Consulting GmbH{% endcapture -%}
+{%- elsif page.title and page.url != "/notes/" -%}
+  {%- capture page_title %}{{ page.title | escape }} | Michael Ostner Consulting GmbH{% endcapture -%}
+{%- else -%}
+  {%- assign page_title = "Notes | Michael Ostner Consulting GmbH" -%}
+{%- endif -%}
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ page_description | escape }}" />
+<link rel="canonical" href="{{ page.url | absolute_url }}" />
+<link rel="preload" as="font" href="/fonts/Timeburner-xJB8.ttf" />
+<link rel="preload" as="font" href="/fonts/Mona-Sans.woff2" />
+<link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/notes.css" />
+<meta property="og:title" content="{{ page_title }}" />
+<meta property="og:description" content="{{ page_description | escape }}" />
+<meta property="og:type" content="{% if page.layout == 'note' %}article{% else %}website{% endif %}" />
+<meta property="og:image" content="https://michael-ostner.consulting/logo.png" />
+<meta property="og:url" content="{{ page.url | absolute_url }}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ page_title }}" />
+<meta name="twitter:description" content="{{ page_description | escape }}" />
+<meta name="twitter:image" content="https://michael-ostner.consulting/logo.png" />
+{% feed_meta %}

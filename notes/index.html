@@ -1,0 +1,22 @@
+---
+layout: default
+title: Notes
+summary: Experiments and things worth knowing, written down so that I, or an agent, can pick up where I left off.
+permalink: /notes/
+---
+<section class="notes-index">
+  <h1>Notes</h1>
+  <p>Experiments and things worth knowing, written down so that I, or an agent, can pick up where I left off.</p>
+  <p>The experiments are mine, done together with Claude Code. Claude writes them up; I check them and stand behind what's written. I'm not a writer and don't pretend to be.</p>
+  <ul class="note-list">
+    {%- for post in site.posts %}
+    <li>
+      <h2><a href="{{ post.url }}">{{ post.title | escape }}</a></h2>
+      <p class="note-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>{% if post.tags.size > 0 %} · {{ post.tags | join: " · " | escape }}{% endif %}</p>
+      {%- if post.summary != "" %}
+      <p>{{ post.summary | escape }}</p>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>

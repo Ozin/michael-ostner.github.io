@@ -1,0 +1,35 @@
+title: Michael Ostner Consulting GmbH
+description: "Michael Ostner Consulting GmbH: Expert IT consulting in DevOps, agile methodologies, cloud migrations, and Scrum services for your business."
+url: https://www.michael-ostner.consulting
+baseurl: ""  # jekyll-github-metadata otherwise injects /pages/<repo> when it cannot reach GitHub
+repository: Ozin/michael-ostner.github.io  # jekyll-github-metadata needs it; the container copy has no git remote
+timezone: Europe/Berlin
+permalink: /notes/:title/
+
+plugins:
+  - jekyll-feed
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: note
+
+# Jekyll 3 replaces (does not merge) its default exclude list, so list everything.
+exclude:
+  - docs
+  - README.md
+  - README.html
+  - LICENSE.md
+  - LICENSE.html
+  - CLAUDE.md
+  - CNAME
+  - site.sh
+  - Gemfile
+  - Gemfile.lock
+  - tests
+  - _templates
+  - vendor
+  - node_modules
+  - .jekyll-cache

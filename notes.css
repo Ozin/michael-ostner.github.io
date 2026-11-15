@@ -1,0 +1,116 @@
+/* Notes: additions to style.css */
+
+p.logo {
+  font-family: timeburner;
+  font-size: inherit;
+  font-weight: bold;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.note h1,
+.notes-index h1 {
+  font-size: 1.8rem;
+  line-height: 1.1;
+  margin: 0.2em 0 0.6em;
+}
+
+.note-meta {
+  font-size: 0.7rem;
+  color: #767676;
+  margin-bottom: 0;
+}
+
+.note strong,
+.note b {
+  font-weight: 700;
+}
+
+.note img {
+  max-width: 100%;
+  height: auto;
+}
+
+.note img.pixel {
+  image-rendering: pixelated;
+}
+
+.note code {
+  font-size: 0.85em;
+  background: #f4f4f6;
+  padding: 0.1em 0.25em;
+  border-radius: 3px;
+}
+
+.note pre {
+  background: #f4f4f6;
+  padding: 0.6em 0.8em;
+  border-radius: 4px;
+  overflow-x: auto;
+  line-height: 1.35;
+}
+
+.note pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Rouge tokens, derived from `rougify style github`, tinted to the site palette */
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm,
+.highlight .cpf, .highlight .c1, .highlight .cs {
+  color: #7a7a86;
+  font-style: italic;
+}
+.highlight .cp { color: #7a7a86; font-weight: bold; }
+.highlight .err { color: #a61717; background-color: #e3d2d2; }
+.highlight .k, .highlight .kc, .highlight .kd, .highlight .kn,
+.highlight .kp, .highlight .kr, .highlight .kv {
+  color: var(--playful-2);
+  font-weight: bold;
+}
+.highlight .kt { color: var(--playful-3); font-weight: bold; }
+.highlight .s, .highlight .sa, .highlight .sb, .highlight .sc,
+.highlight .dl, .highlight .sd, .highlight .s2, .highlight .se,
+.highlight .sh, .highlight .si, .highlight .sx, .highlight .sr,
+.highlight .s1, .highlight .ss {
+  color: var(--playful-4);
+}
+.highlight .m, .highlight .mf, .highlight .mh, .highlight .mi,
+.highlight .il, .highlight .mo, .highlight .mb, .highlight .mx {
+  color: #009999;
+}
+.highlight .nf, .highlight .nc, .highlight .nn { color: var(--playful-1); font-weight: bold; }
+.highlight .nb, .highlight .bp { color: var(--playful-3); }
+.highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi { color: #008080; }
+.highlight .o, .highlight .ow { font-weight: bold; }
+.highlight .gd { background-color: #ffdddd; }
+.highlight .gi { background-color: #ddffdd; }
+.highlight .go, .highlight .gp { color: #777; }
+.highlight .gh, .highlight .gu { color: #888; }
+.highlight .gs { font-weight: bold; }
+.highlight .ge { font-style: italic; }
+
+.note-list {
+  list-style: none;
+  padding: 0;
+}
+
+.note-list li {
+  margin-bottom: 1.8em;
+}
+
+.note-list h2 {
+  font-size: 1.3rem;
+  margin: 0 0 0.1em;
+}
+
+.note-list p {
+  margin: 0.2em 0;
+}
