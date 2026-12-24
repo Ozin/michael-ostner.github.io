@@ -1,5 +1,5 @@
 title: Michael Ostner Consulting GmbH
-description: "Michael Ostner Consulting GmbH: Expert IT consulting in DevOps, agile methodologies, cloud migrations, and Scrum services for your business."
+description: "Michael Ostner, Software Engineer für Java, Daten und Cloud. Raum München und remote."
 url: https://www.michael-ostner.consulting
 baseurl: ""  # jekyll-github-metadata otherwise injects /pages/<repo> when it cannot reach GitHub
 repository: Ozin/michael-ostner.github.io  # jekyll-github-metadata needs it; the container copy has no git remote
@@ -33,3 +33,6 @@ exclude:
   - vendor
   - node_modules
   - .jekyll-cache
+
+# Shown in the contact section when set, e.g. https://www.linkedin.com/in/<name>/
+linkedin_url:

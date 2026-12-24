@@ -1,15 +1,18 @@
-<header>
-  <p class="logo">
-    <a href="/">
-      <span>Michael</span>
-      <span>Ostner</span>
-      <span>Consulting</span>
-    </a>
-  </p>
-  <nav>
-    <a href="/#who-we-are">Who we are</a>
-    <a href="/notes/">Notes</a>
-    <a href="/#contact-us">Contact us</a>
-    <a href="/imprint.html">Imprint</a>
-  </nav>
+{%- assign en = false -%}{%- if page.lang == "en" or page.layout == "note" -%}{%- assign en = true -%}{%- endif -%}
+{%- if en -%}{%- assign nav = site.data.nav.en -%}{%- assign home = "/en/" -%}{%- else -%}{%- assign nav = site.data.nav.de -%}{%- assign home = "/" -%}{%- endif -%}
+<a class="skip-link" href="#main">{% if en %}Skip to content{% else %}Zum Inhalt springen{% endif %}</a>
+<header class="site-header">
+  <div class="wrap">
+    <p class="logo"><a href="{{ home }}"><span>Michael</span> <span>Ostner</span> <span>Consulting</span></a></p>
+    <nav class="site-nav" aria-label="{% if en %}Main{% else %}Hauptnavigation{% endif %}">
+      {%- for item in nav %}
+      <a href="{{ item.url }}"{% if item.url == page.url %} aria-current="page"{% elsif item.url == "/notes/" and page.layout == "note" %} aria-current="true"{% endif %}{% if item.lang %} hreflang="{{ item.lang }}"{% endif %}>{{ item.text }}</a>
+      {%- endfor %}
+      {%- if en %}
+      <a class="lang" href="{% if page.layout == 'note' %}/notizen/{% else %}{{ page.alt | default: '/' }}{% endif %}" hreflang="de" lang="de">Deutsch</a>
+      {%- else %}
+      <a class="lang" href="{{ page.alt | default: '/en/' }}" hreflang="en" lang="en">English</a>
+      {%- endif %}
+    </nav>
+  </div>
 </header>

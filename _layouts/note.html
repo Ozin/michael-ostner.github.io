@@ -1,9 +1,10 @@
 ---
 layout: default
 ---
-<article class="note">
+<article class="note wrap prose">
   <p class="note-meta">Notes · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %b %Y" }}</time>{% if page.tags.size > 0 %} · {{ page.tags | join: " · " | escape }}{% endif %}</p>
   <h1>{{ page.title | escape }}</h1>
-  <p class="note-meta">Written by Claude from our sessions, checked by me.</p>
-  {{ content }}
+  <p class="note-meta">Written with AI.</p>
+  {%- comment %} Wide code blocks scroll sideways, so the keyboard must be able to reach them. {% endcomment %}
+  {{ content | replace: '<pre class="highlight">', '<pre class="highlight" tabindex="0">' }}
 </article>

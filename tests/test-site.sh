@@ -47,12 +47,56 @@ test_build_from_subdir() {
   assert_no_file "$COPY/fonts/_site"
 }
 
-test_static_pages_unchanged() {
+# check_after <file> <text>: append text to a built file and run the checks; sets OUT and STATUS.
+check_after() {
+  printf '%s\n' "$2" >>"$COPY/_site/$1"
+  OUT="$(cd "$COPY" && bash tests/check-site.sh _site 2>&1)"; STATUS=$?
+}
+
+test_check_flags_broken_pages() {
   build_copy
-  local f
-  for f in index.html imprint.html style.css; do
-    assert_same "$COPY/_site/$f" "$COPY/$f"
+  assert_status 0 "$BUILD_STATUS" "build"
+  cp -r "$COPY/_site" "$COPY/good"
+  local html want
+  while IFS='|' read -r want html; do
+    rm -rf "$COPY/_site"; cp -r "$COPY/good" "$COPY/_site"
+    check_after notizen/index.html "$html"
+    assert_status 1 "$STATUS" "check-site with $html"
+    assert_contains "notizen/index.html: $want" "$OUT" "check-site output"
+  done <<'CASES'
+broken link|<a href="/nowhere">x</a>
+missing anchor|<a href="/#nowhere">x</a>
+missing anchor|<a href="#nowhere">x</a>
+contains a script|<script src="/x.js"></script>
+contains an embed|<iframe title="x"></iframe>
+loads a file from another host|<img alt="" src="https://example.org/x.png">
+loads a file from another host|<link rel="stylesheet" href="//example.org/x.css">
+contains an open placeholder|<p>TODO</p>
+must have exactly one h1|<h1>Second</h1>
+CASES
+}
+
+test_check_flags_missing_page() {
+  build_copy
+  rm "$COPY/_site/imprint.html"
+  OUT="$(cd "$COPY" && bash tests/check-site.sh _site 2>&1)"; STATUS=$?
+  assert_status 1 "$STATUS" "check-site"
+  assert_contains "imprint.html: missing" "$OUT" "check-site output"
+}
+
+test_languages_are_linked() {
+  build_copy
+  local pair de en base=https://www.michael-ostner.consulting f
+  for pair in "/ /en/" "/notizen/ /notes/"; do
+    read -r de en <<<"$pair"
+    grep -q '<html lang="de">' "$COPY/_site${de}index.html" || fail "$de is not marked as German"
+    grep -q '<html lang="en">' "$COPY/_site${en}index.html" || fail "$en is not marked as English"
+    for f in "$de" "$en"; do
+      grep -qF "hreflang=\"de\" href=\"$base$de\"" "$COPY/_site${f}index.html" || fail "$f lacks the German alternate"
+      grep -qF "hreflang=\"en\" href=\"$base$en\"" "$COPY/_site${f}index.html" || fail "$f lacks the English alternate"
+    done
   done
+  grep -qF "<link rel=\"canonical\" href=\"$base/imprint\"" "$COPY/_site/imprint.html" || fail "imprint canonical changed"
 }
 
 test_excluded_files_absent() {
@@ -150,8 +194,7 @@ test_note_page_builds() {
   assert_contains "Test note" "$html" "page"
   assert_contains "<title>Test note | Notes | Michael Ostner Consulting GmbH</title>" "$html" "page"
   assert_contains "Pick up from here" "$html" "page"
-  assert_contains "Written by Claude from our sessions, checked by me." "$html" "page"
-  assert_contains "notes.css" "$html" "page"
+  assert_contains "Written with AI." "$html" "page"
   assert_contains '<link rel="canonical" href="https://www.michael-ostner.consulting/notes/test-note/"' "$html" "page"
 }
 
@@ -233,8 +276,8 @@ published: false'
   assert_no_file "$COPY/_site/notes/test-note"
 }
 
-# nav_texts <html file>: the link texts inside <nav>, one per line.
-nav_texts() { sed -n '/<nav>/,/<\/nav>/p' "$1" | sed -n 's/.*<a [^>]*>\([^<]*\)<\/a>.*/\1/p'; }
+# nav_texts <html file>: the link texts of the main navigation, one per line.
+nav_texts() { sed -n '/<nav class="site-nav"/,/<\/nav>/p' "$1" | sed -n 's/.*<a [^>]*>\([^<]*\)<\/a>.*/\1/p'; }
 
 test_index_lists_notes() {
   COPY="$(make_copy)"
@@ -258,15 +301,14 @@ test_index_lists_notes() {
 test_nav_order() {
   note_build "Test note"
   assert_status 0 "$BUILD_STATUS" "build"
-  local expected="Who we are
-Notes
-Contact us
-Imprint" f
-  for f in index.html imprint.html notes/index.html notes/test-note/index.html; do
-    assert_file "$COPY/_site/$f"
-    [ "$(nav_texts "$COPY/_site/$f")" = "$expected" ] || fail "nav of $f is not as expected"
-    grep -q '<a href="/notes/">Notes</a>' "$COPY/_site/$f" 2>/dev/null || fail "$f: Notes does not link to /notes/"
+  local de="Leistungen Über mich Notizen Kontakt English" en="Services About Notes Contact Deutsch" f
+  for f in index.html imprint.html datenschutz.html notizen/index.html; do
+    [ "$(nav_texts "$COPY/_site/$f" | paste -sd' ')" = "$de" ] || fail "nav of $f is not as expected"
   done
+  for f in en/index.html notes/index.html notes/test-note/index.html; do
+    [ "$(nav_texts "$COPY/_site/$f" | paste -sd' ')" = "$en" ] || fail "nav of $f is not as expected"
+  done
+  grep -q '<a class="lang" href="/notizen/"' "$COPY/_site/notes/test-note/index.html" || fail "a note does not link to the German index"
   ! grep -rqF "Lab notes" --include='*.html' "$COPY/_site" || fail "a built page still contains 'Lab notes'"
   [ "$(grep -o '<title>[^<]*</title>' "$COPY/_site/notes/index.html")" = "<title>Notes | Michael Ostner Consulting GmbH</title>" ] || fail "notes index title is not as expected"
 }
@@ -282,11 +324,13 @@ published: false' "$COPY/$NEW_OUT"
   (cd "$COPY" && ./site.sh build >"$COPY/build.log" 2>&1); assert_status 0 "$?" "build"
   local map feed base=https://www.michael-ostner.consulting
   map="$(cat "$COPY/_site/sitemap.xml" 2>/dev/null)"; feed="$(cat "$COPY/_site/feed.xml" 2>/dev/null)"
-  [ "$(grep -c '<url>' <<<"$map")" = 4 ] || fail "sitemap should have 4 <url> entries"
+  [ "$(grep -c '<url>' <<<"$map")" = 7 ] || fail "sitemap should have 7 <url> entries"
   ! command -v xmllint >/dev/null || xmllint --noout "$COPY/_site/sitemap.xml" || fail "sitemap not well-formed"
   assert_contains "<loc>$base/</loc>" "$map" "sitemap"
   assert_contains "<loc>$base/imprint</loc>" "$map" "sitemap"
   assert_contains "<loc>$base/notes/</loc>" "$map" "sitemap"
+  assert_contains "<loc>$base/en/</loc>" "$map" "sitemap"
+  assert_contains "<loc>$base/datenschutz</loc>" "$map" "sitemap"
   assert_contains "$base/notes/visible-note/" "$map" "sitemap"
   assert_contains "$base/notes/visible-note/" "$feed" "feed"
   ! grep -q "hidden-note" <<<"$map" || fail "unpublished note in sitemap"

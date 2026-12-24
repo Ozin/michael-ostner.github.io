@@ -1,0 +1,10 @@
+de:
+  - { text: Leistungen, url: "/#leistungen" }
+  - { text: Über mich, url: "/#ueber-mich" }
+  - { text: Notizen, url: /notizen/ }
+  - { text: Kontakt, url: "/#kontakt" }
+en:
+  - { text: Services, url: "/en/#services" }
+  - { text: About, url: "/en/#about" }
+  - { text: Notes, url: /notes/ }
+  - { text: Contact, url: "/en/#contact" }

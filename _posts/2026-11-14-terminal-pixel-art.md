@@ -5,9 +5,9 @@ summary: "Half blocks just work. Kitty graphics through tmux into Ghostty works 
 tags: [terminal, tmux, ghostty, pixel-art]
 ---
 
-I'm building a terminal dashboard for my Claude Code sessions, and I wanted it to show what each agent is doing with a small pixel-art character instead of a status word.
+I'm building a terminal dashboard for my AI coding sessions, and I wanted it to show what each agent is doing with a small pixel-art character instead of a status word.
 
-I did this together with Claude Code: I said what I wanted and judged what I saw on my screen; Claude wrote the scripts and dug into why things broke. "We" below means the two of us.
+I did this together with an AI coding agent: I said what I wanted and judged what I saw on my screen; the agent wrote the scripts and dug into why things broke. "We" below means the two of us.
 
 ## Half blocks first
 
@@ -31,7 +31,7 @@ The catch is tmux, which sits between my programs and Ghostty. Kitty's docs offe
 
 The first version showed nothing. No desks, no error.
 
-Claude started a separate tmux server, recorded every byte tmux passed on to the terminal and compared it with what the script had written. Two problems were stacked on top of each other:
+The agent started a separate tmux server, recorded every byte tmux passed on to the terminal and compared it with what the script had written. Two problems were stacked on top of each other:
 
 - **tmux dropped the first images.** With `allow-passthrough on`, the first uploads never left tmux; with `all`, they did. Our best explanation is that tmux skips passed-through output while a pane redraw is pending, and the switch to the alternate screen at start causes one. Fix: re-send everything shortly after start, and use `all`.
 - **tmux lost the row numbers.** Each placeholder carries combining marks that say which row and column of the image it shows. When tmux redraws a line, it sends the placeholders without them, and Ghostty assumes row 0: every line showed the top strip of the desk. Our test image, a checkerboard, looks the same in every row, so it had hidden this completely. Fix: one image per terminal row instead of one per desk, so that "row 0" is always right.

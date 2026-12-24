@@ -1,6 +1,17 @@
-# Writing Notes
+# Working on this site
 
-This repo is the site www.michael-ostner.consulting. `index.html`, `imprint.html` and `style.css` are hand-written; do not change them for notes. Notes (`/notes/`) are Markdown files in `_posts/`, built by Jekyll. The repo is public: everything you commit is visible.
+This repo is the site www.michael-ostner.consulting, built by Jekyll. Notes (`/notes/`) are Markdown files in `_posts/`; do not change the other pages or `style.css` for a note. The repo is public: everything you commit is visible, including unpublished notes.
+
+## The other pages
+
+- German at `/`, English at `/en/`. A page and its translation name each other in `alt:`; change both together, with the same facts.
+- `index.html`, its counterpart under `en/`, and the German-only `imprint.html` and `datenschutz.html` share `_layouts/`, `_includes/`, `_data/nav.yml` and the one `style.css`.
+- No JavaScript, no cookies, nothing loaded from other hosts: `datenschutz.html` says so. The build checks scripts, foreign resources, internal links and anchors.
+- Notes are written in English only. `/notes/` lists them in English, `/notizen/` in German; both use `_includes/note-list.html`.
+- Published URLs stay valid, including `/imprint`, `/imprint.html` and the anchors `/#who-we-are` and `/#contact-us`.
+- Clients are not named. State only what can be verified; credit team results to the team.
+- Set `linkedin_url` in `_config.yml` to show the LinkedIn link in the contact section.
+- Fonts (Jura, Figtree) are served from `fonts/`, with their licences next to them.
 
 ## What Notes are for
 
@@ -27,14 +38,14 @@ Run `./site.sh new Title words` (quotes optional). It creates `_posts/<date>-<sl
 
 ## Voice
 
-First person, as Michael. Say plainly where the work was done together with Claude Code. Plain and concrete; no hype.
+First person, as Michael. Say plainly where the work was done together with AI. Write "AI" or "the agent" in running text, not a product name, unless the note is about that product. Plain and concrete; no hype.
 
 Don't quote Michael's own reactions as verdicts or praise (not: My verdict: "Looks gorgeous."). State what worked or what was observed instead (e.g. "After that, zoom switching worked.").
 
 ## Rules
 
 - Nothing about the host machine: no local paths, usernames, hostnames, config file locations, screen geometry or window numbers. Tool versions are fine. The build rejects some of these, but not all; check yourself.
-- Private projects get one line of description at most, for example "a terminal dashboard for my Claude Code sessions". No details.
+- Private projects get one line of description at most, for example "a terminal dashboard for my AI coding sessions". No details.
 - Do not state a prediction as an observation. If something is expected but was not seen, say "expected, not observed".
 - Verify every claim or quote about a third-party project against its docs, or drop it.
 - Nothing that makes a quiet section look abandoned: no archives, counts per year or big dates.
@@ -59,7 +70,8 @@ Add `published: false` to the front matter to keep a note off the live site. `./
 - Run `./site.sh build`. It builds like production and runs the checks.
 - When you change `site.sh`, the layouts or the checks, also run `bash tests/test-site.sh`.
 - Merging to `main` publishes the site. Do not push or merge without Michael's go-ahead.
-- Every note page says "Written by Claude from our sessions, checked by me." (from `_layouts/note.html`). So a note goes live only after Michael has read it; until then keep `published: false`. Don't remove or soften this line or the AI note on `/notes/`.
+- Every note page says "Written with AI." (from `_layouts/note.html`), and `/notes/` and `/notizen/` say the same. German pages say "KI", English ones "AI". Keep it that short: no explanation, no apology, but don't remove it.
+- A note goes live only after Michael has read it; until then keep `published: false`.
 
 ## Other commands
 

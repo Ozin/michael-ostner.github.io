@@ -1,0 +1,12 @@
+{%- if page.lang == "en" -%}{%- assign date_format = "%-d %b %Y" -%}{%- else -%}{%- assign date_format = "%-d.%-m.%Y" -%}{%- endif -%}
+<ul class="note-list">
+  {%- for post in site.posts %}
+  <li>
+    <h2><a href="{{ post.url }}"{% if page.lang != "en" %} hreflang="en" lang="en"{% endif %}>{{ post.title | escape }}</a></h2>
+    <p class="note-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_format }}</time>{% if post.tags.size > 0 %} · {{ post.tags | join: " · " | escape }}{% endif %}</p>
+    {%- if post.summary != "" %}
+    <p{% if page.lang != "en" %} lang="en"{% endif %}>{{ post.summary | escape }}</p>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ul>

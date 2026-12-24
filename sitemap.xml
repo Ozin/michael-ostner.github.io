@@ -4,25 +4,22 @@ layout: null
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  {%- assign listed = site.pages | where: "sitemap", true | sort: "url" %}
+  {%- for p in listed %}
   <url>
-    <loc>https://www.michael-ostner.consulting/</loc>
-    <priority>1.00</priority>
+    <loc>{{ p.canonical | default: p.url | absolute_url }}</loc>
+    {%- if p.alt %}
+    {%- if p.lang == "en" %}{% assign de_url = p.alt %}{% assign en_url = p.url %}{% else %}{% assign de_url = p.url %}{% assign en_url = p.alt %}{% endif %}
+    <xhtml:link rel="alternate" hreflang="de" href="{{ de_url | absolute_url }}" />
+    <xhtml:link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}" />
+    {%- endif %}
   </url>
-  <url>
-    <loc>https://www.michael-ostner.consulting/imprint</loc>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://www.michael-ostner.consulting/notes/</loc>
-    <priority>0.80</priority>
-  </url>
+  {%- endfor %}
   {%- for post in site.posts %}
   <url>
     <loc>{{ post.url | absolute_url }}</loc>
     <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
-    <priority>0.60</priority>
   </url>
   {%- endfor %}
 </urlset>

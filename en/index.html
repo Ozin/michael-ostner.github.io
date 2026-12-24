@@ -1,0 +1,121 @@
+---
+layout: default
+lang: en
+title: Software engineer for Java, data and cloud
+summary: Michael Ostner, software engineer for Java, data and cloud. Munich area and remote.
+permalink: /en/
+alt: /
+sitemap: true
+---
+<section class="hero">
+  <div class="wrap">
+    <h1>Software engineer for Java, data and cloud</h1>
+    <p class="lead">
+      I'm Michael Ostner, based in the Munich area. I build software as part of the team, listen and
+      ask questions until it is clear where things are stuck. Most recently I worked on demand
+      forecasts at a large German grocery retailer, and before that on data pipelines for a
+      semiconductor manufacturer.
+    </p>
+    <p class="actions">
+      <a class="button" href="mailto:info@michael-ostner.consulting">Discuss a project</a>
+      <a href="#skills">See my skills</a>
+    </p>
+  </div>
+  {% include forecast.html %}
+</section>
+
+<div class="wrap">
+  <dl class="facts">
+    <div><dt>Focus</dt><dd>Java, Spring Boot, Kafka, Kubernetes, DevOps</dd></div>
+    <div><dt>Roles</dt><dd>Engineering, DevOps, requirements, product ownership</dd></div>
+    <div><dt>Location</dt><dd>Munich area and remote, on-site dates by arrangement</dd></div>
+    <div><dt>Availability</dt><dd>Ask me for the current status</dd></div>
+  </dl>
+</div>
+
+<section class="wrap split" id="services">
+  <h2>What you can hire me for</h2>
+  <div class="topics">
+    <h3>Building and running software</h3>
+    <p>
+      I still feel responsible for software once it is live. That is what DevOps means to me. I design
+      and build Java services with Spring Boot and Kafka as part of the team, bring them into production and
+      keep an eye on them there, with dashboards, monitoring and alerts. I automate recurring chores.
+      I have been on call too, and was never called.
+    </p>
+    <h3>Cloud architecture and moving to the cloud</h3>
+    <p>
+      As an employee of a large corporation I led a team that advised development teams on
+      their move to the cloud. We talked the architecture through with the architects and showed the
+      teams what it meant for their applications. By the end, our list held more than 200
+      consultations.
+    </p>
+    <p>
+      I have worked hands-on with AWS, Azure and Google Cloud, with Kubernetes, Terraform and CI/CD.
+      Later I also helped move data pipelines from a Hadoop cluster to Kubernetes.
+    </p>
+    <h3>AI tooling for teams</h3>
+    <p>
+      Coding agents only really help a team when people don't each start from zero. Most recently I
+      built shared extensions for them and connected Jira, Confluence and GitLab. My yardstick was that
+      colleagues without a developer background can use them too.
+    </p>
+  </div>
+</section>
+
+<section class="wrap split" id="about">
+  <h2 id="who-we-are">About me</h2>
+  <div class="about">
+    <img class="portrait" alt="Michael Ostner" src="/portrait.webp" width="299" height="299" loading="lazy" />
+    <div>
+      <p>
+        I'm someone you can talk a problem through with first. I listen and try to help
+        the other person move forward by asking questions. I do that with developers as well as with
+        product owners and agile coaches when we work out how to put something into practice in the
+        team.
+      </p>
+      <p>
+        I hold an M.Sc. in Information Systems from TU Munich and have been product owner and tech lead
+        in one person myself. I am happy to send you my CV.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap split" id="skills">
+  <h2>Skills</h2>
+  <dl class="skills">
+    <div><dt>Backend</dt><dd>Java, Spring Boot, Quarkus, Python, Kafka, Avro, PostgreSQL, REST and OpenAPI</dd></div>
+    <div><dt>Data</dt><dd>Apache Spark, Iceberg, Trino, Snowflake, Elasticsearch</dd></div>
+    <div><dt>Cloud and platform</dt><dd>AWS, Azure, Google Cloud, Kubernetes, OpenShift, Terraform and OpenTofu, Istio, Argo CD, Apigee</dd></div>
+    <div><dt>CI/CD and operations</dt><dd>GitLab CI, GitHub Actions, Jenkins, Docker, Helm, Ansible, Prometheus, Grafana</dd></div>
+    <div><dt>AI in teams</dt><dd>Claude Code, GitHub Copilot CLI, agent skills</dd></div>
+    <div><dt>Ways of working</dt><dd>Scrum (CSPO), Kanban, SAFe, requirements engineering, automated testing</dd></div>
+    <div><dt>Languages</dt><dd>German (native), English (C1)</dd></div>
+  </dl>
+</section>
+
+<section class="wrap split" id="notes">
+  <h2>Notes</h2>
+  <div>
+    <p>
+      In the <a href="/notes/">notes</a> I keep a record of experiments. Most recent:
+    </p>
+    <ul class="plain">
+      {%- for post in site.posts limit: 2 %}
+      <li><a href="{{ post.url }}">{{ post.title | escape }}</a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="wrap split" id="contact">
+  <h2 id="contact-us">Contact</h2>
+  <div>
+    <p>
+      Tell me briefly what it is about, which role you need to fill and when it should start.
+    </p>
+    {% include contact.html %}
+  </div>
+</section>
+{% include organization.html %}

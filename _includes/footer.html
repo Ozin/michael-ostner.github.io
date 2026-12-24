@@ -1,4 +1,10 @@
-<footer>
-  <a href="/">Michael Ostner Consulting GmbH</a
-  ><a href="/imprint">Imprint</a>
+{%- assign en = false -%}{%- if page.lang == "en" or page.layout == "note" -%}{%- assign en = true -%}{%- endif -%}
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Michael Ostner Consulting GmbH</p>
+    <nav aria-label="{% if en %}Legal{% else %}Rechtliches{% endif %}">
+      <a href="/imprint"{% if page.canonical == "/imprint" %} aria-current="page"{% endif %}{% if en %} hreflang="de"{% endif %}>{% if en %}Legal notice (German){% else %}Impressum{% endif %}</a>
+      <a href="/datenschutz"{% if page.canonical == "/datenschutz" %} aria-current="page"{% endif %}{% if en %} hreflang="de"{% endif %}>{% if en %}Privacy (German){% else %}Datenschutz{% endif %}</a>
+    </nav>
+  </div>
 </footer>

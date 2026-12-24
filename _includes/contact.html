@@ -1,0 +1,9 @@
+{%- if page.lang == "en" -%}{%- assign en = true -%}{%- else -%}{%- assign en = false -%}{%- endif -%}
+<dl class="contact">
+  <div><dt>{% if en %}Email{% else %}E-Mail{% endif %}</dt><dd><a href="mailto:info@michael-ostner.consulting">info@michael-ostner.consulting</a></dd></div>
+  <div><dt>{% if en %}Phone{% else %}Telefon{% endif %}</dt><dd><a href="tel:+491732668638">+49 173 2668638</a></dd></div>
+  <div><dt>{% if en %}Address{% else %}Anschrift{% endif %}</dt><dd>Michael Ostner Consulting GmbH<br />Buchenstr. 22, 85664 Hohenlinden{% if en %}, Germany{% endif %}</dd></div>
+  {%- if site.linkedin_url %}
+  <div><dt>LinkedIn</dt><dd><a href="{{ site.linkedin_url }}" rel="noopener me">{% if en %}Profile on LinkedIn{% else %}Profil auf LinkedIn{% endif %}</a></dd></div>
+  {%- endif %}
+</dl>
